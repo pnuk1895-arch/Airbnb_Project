@@ -1,0 +1,181 @@
+/* =========================
+   Property Info
+========================= */
+
+.property-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Title */
+
+.property-title h1 {
+  font-size: 1.9rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+/* Subtitle */
+
+.property-sub {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  color: #222;
+  font-size: 0.95rem;
+  margin-top: 0.25rem;
+}
+
+.property-sub span {
+  display: flex;
+  align-items: center;
+}
+
+.property-sub i {
+  margin-right: 6px;
+  width: 1rem;
+  color: #222;
+}
+
+/* Host */
+
+.host-badge {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #f7f7f7;
+  padding: 0.8rem 1.2rem;
+  border-radius: 40px;
+  width: fit-content;
+}
+
+.host-badge img {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.host-badge strong {
+  font-weight: 600;
+}
+
+/* Divider */
+
+.divider {
+  border: 0;
+  height: 1px;
+  background: #e4e4e4;
+}
+
+/* Highlights */
+
+.highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem 2.5rem;
+  background: #fbfbfb;
+  padding: 1.2rem 1.5rem;
+  border-radius: 20px;
+  border: 1px solid #f0f0f0;
+}
+
+.highlight-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.highlight-item i {
+  font-size: 1.4rem;
+  width: 1.8rem;
+}
+
+.highlight-item div {
+  display: flex;
+  flex-direction: column;
+}
+
+.label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: #717171;
+  letter-spacing: 0.04em;
+}
+
+.value {
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+/* Description */
+
+.description p {
+  line-height: 1.6;
+  color: #222;
+  font-size: 1rem;
+}
+
+/* Amenities */
+
+.amenities-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem 2rem;
+  margin-top: 0.75rem;
+}
+
+.amenities-list span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.95rem;
+}
+
+.amenities-list i {
+  width: 1.4rem;
+}
+
+/* Button */
+
+.show-all-btn {
+  margin-top: 1rem;
+  display: inline-block;
+  border: 1px solid #222;
+  border-radius: 30px;
+  padding: 0.7rem 1.6rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  background: white;
+  transition: 0.2s;
+}
+
+.show-all-btn:hover {
+  background: #f5f5f5;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  .highlights {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .property-title h1 {
+    font-size: 1.6rem;
+  }
+
+  .property-sub {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .amenities-list {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+}

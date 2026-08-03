@@ -4,8 +4,8 @@ const { submitSignUp ,submitLogin, logout, getCurrentUser}=require("../controlle
 const userRoute=express.Router()
 
 userRoute.post("/submit:signUp", submitSignUp )
-userRoute.post("/login", submitLogin )
-userRoute.get("/logout", logout)
+userRoute.post("/login", submitLogin)
+userRoute.get("/Logout", logout)
 userRoute.get("/currentUser",getCurrentUser)
 
 

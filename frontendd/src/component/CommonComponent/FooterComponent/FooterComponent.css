@@ -1,0 +1,31 @@
+.Footer{
+    background-color: #FFE4E1; 
+    padding: 40px 0px 70px 0px;
+}
+.upperFooter{
+    display: flex;
+    margin-bottom: 40px;
+    margin-left: 45px;
+    gap: 233px
+}
+.lowerFooter{
+    display: flex;
+    justify-content: space-between;
+    margin: auto 45px;
+}
+.terms_and_conditons{
+    display: flex;
+    gap: 5px;
+}
+.social_media_handle{
+    display: flex;
+    gap: 22px;
+}
+.icon{
+    margin-bottom: -3px;
+}
+.upperFooter div{
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}

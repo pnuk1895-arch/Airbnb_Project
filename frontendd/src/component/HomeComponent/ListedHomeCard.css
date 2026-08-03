@@ -1,0 +1,28 @@
+.ListedHomeCard{
+ width: 100%;
+ display: flex;
+ flex-direction: column;
+ gap: 8px;
+ font-size: 17px;
+}
+
+.ListedHomeCard img {
+    width: 100%;
+    border-radius: 10px;
+}
+.homeTitle{
+    display: flex;
+    flex-direction: column;
+}
+.HomeName{
+    font-size: 15px;
+    font-weight: 500;
+}
+.PandR{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    font-size: small;
+    color: grey;
+}
+

@@ -13,7 +13,7 @@ app.use(cors(
                 origin: "http://localhost:5173",
                 credentials: true,
             }
-        ))//it will allow the request comming from other any address
+        )) //it will not allow the request comming from other any address instead of it
 app.use(express.json())
 
 app.use(cookieParser())
@@ -35,5 +35,3 @@ async function mongoDB() {
     }
 }
 mongoDB()
-
-

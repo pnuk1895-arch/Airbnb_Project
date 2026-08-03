@@ -1,5 +1,6 @@
 const signUpClass = require("../model/signUpModel")
 const bcrypt = require("bcrypt")
+const jwt = require("jsonwebtoken")
 const genToken = require("../config/generating.token")
 
 async function submitSignUp(req, res) {
@@ -123,8 +124,6 @@ async function submitSignUp(req, res) {
             }
         )
     }
-
-
 }
 
 
@@ -135,7 +134,7 @@ async function submitLogin(req, res) {
         
         //   getting a client login form data 
     
-        const { password, email } = req.body
+        const { email, password } = req.body
         console.log("body:",req.body)
     
         // step:2 we have to validate data before save in databse
@@ -193,10 +192,11 @@ async function submitLogin(req, res) {
         console.log(isCorrect)
         if(isCorrect)
         {    
-              // generate a token 
+            // generate a token 
             let result = await genToken(currentUser._id)
-            if (result.success === true) {
-    
+            console.log("result",result)
+            if(result.success){
+                console.log("before token")
                 res.cookie("token", result.message,
                     {
                         httpOnly: true,
@@ -205,32 +205,22 @@ async function submitLogin(req, res) {
                         maxAge: 7 * 24 * 60 * 60 * 1000
                     }
                 )
-              
-             res.status(200).json({success:true,message:"you have successfully loged in"})
-        }
-    }else{
-            return res.status(400).json({success:false,message:"password doesn't match"})
-        }
+                console.log("after token")
+             res.status(200).json({success:true,message:"you have successfully login"})
+            }
+        }else{
+                return res.status(400).json({success:false,message:"password doesn't match"})
+            }
     }catch (error) {
          console.log(error)
          return res.status(500).json({success:false,message:"internal server error"}) 
           }    
 
-
-
-
 }
 
-function logout(req,res){
-    res.clearCookies("token")
-    res.json({
-        success:true,
-        message:"successfully, you have log out"
-    })
 
-}
+function logout(req, res) {
 
-async function logout(req, res) {
   res.clearCookie("token");
   return res.status(200).json({ success: true, message: "logout successful" });
 }
@@ -252,9 +242,7 @@ async function getCurrentUser(req, res) {
         .json({ success: false, message: "user doesn't have valid token" });
     }
 
-    const user = await signupRegisterClass
-      .findById(verifyToken.userId)
-      .select("-password");
+    const user = await signUpClass.findById(verifyToken.userId).select("-password");
 
     if (!user) {
       return res
