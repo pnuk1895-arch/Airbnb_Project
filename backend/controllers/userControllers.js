@@ -236,7 +236,7 @@ async function getCurrentUser(req, res) {
 
     let verifyToken = jwt.verify(token, process.env.JWT_SECRET); //Reads the Header,Reads the Payload.Uses the same Secret Key. Recalculates the signature using:
 
-    if (!verifyToken) {
+    if(!verifyToken) {
       return res
         .status(400)
         .json({ success: false, message: "user doesn't have valid token" });
@@ -244,7 +244,7 @@ async function getCurrentUser(req, res) {
 
     const user = await signUpClass.findById(verifyToken.userId).select("-password");
 
-    if (!user) {
+    if(!user) {
       return res
         .status(400)
         .json({ success: false, message: "user doesn't found" });
