@@ -2,6 +2,7 @@ const express = require("express")
 const dotenv = require("dotenv")
 const mongoose = require("mongoose")
 const userRoute = require("./routes/userRoutes")
+const hostRoute = require("./routes/hostRoutes")
 const cors = require("cors")
 const cookieParser = require("cookie-parser");
 
@@ -10,7 +11,7 @@ const app = express()
 
 app.use(cors(
             {
-                origin: "http://localhost:5173",
+                origin: process.env.frontend_url,
                 credentials: true,
             }
         )) //it will not allow the request comming from other any address instead of it
@@ -20,6 +21,7 @@ app.use(cookieParser())
 //meddleware registration
 app.use(userRoute)
 
+app.use(hostRoute)
 
 
 async function mongoDB() {

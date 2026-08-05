@@ -18,9 +18,8 @@ function LoginPage() {
       email,
       password,
     };
-    const api = "http://localhost:3000/login";
+    const api = `${import.meta.env.VITE_BACKEND_URL}/login`;
     try {
-      const port = "localhost:3000/login";
       const response = await fetch(api, {
         method: "POST",
         headers: {

@@ -9,7 +9,7 @@ const Signup = () => {
     
     const [error,setError]=useState("")
     const [show,setShow]=useState(false)
-   const navigate= useNavigate()
+    const navigate= useNavigate()
     async function handleSubmit(e)
      {
           e.preventDefault()
@@ -31,7 +31,7 @@ const Signup = () => {
           console.log("formData",formData)
 
           // api calll to send a form data 
-         const api='http://localhost:3000/submit:signUp'
+         const api=`${import.meta.env.VITE_BACKEND_URL}/submit:signUp`
          try {
           
            const response =await fetch(api,{

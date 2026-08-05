@@ -10,7 +10,7 @@ import 'react-toastify/dist/ReactToastify.css';
 function NavBar() {
   const [user, updateUser] = useState(false);
   const [showMenu, updateMenu] = useState(false);
-  const api = "http://localhost:3000/currentUser";
+  const api = `${import.meta.env.VITE_BACKEND_URL}/currentUser`;
 
   async function currentUser() {
     try {
@@ -49,7 +49,7 @@ function NavBar() {
 
   async function handleLogOut() {
 
-    const resLogOut = await fetch("http://localhost:3000/Logout", {
+    const resLogOut = await fetch(`${import.meta.env.VITE_BACKEND_URL}/Logout`, {
       method: "GET",
       headers: {
         "Content-Type": "application/json"
