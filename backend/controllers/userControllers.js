@@ -131,17 +131,17 @@ async function submitLogin(req, res) {
 
 
     try {
-        
+
         //   getting a client login form data 
-    
+
         const { email, password } = req.body
-        console.log("body:",req.body)
-    
+        console.log("body:", req.body)
+
         // step:2 we have to validate data before save in databse
-    
+
         // step:2 we have to validate data before save in databse
         // 1. basic Validation
-        if ( !email || !password ) {
+        if (!email || !password) {
             return res.status(400).json(
                 {
                     success: false,
@@ -149,8 +149,8 @@ async function submitLogin(req, res) {
                 }
             )
         }
-    
-    
+
+
         // applying validation to chek wheatehr the client data in in correct fomat or not
         //2.Email format
         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -162,7 +162,7 @@ async function submitLogin(req, res) {
                 }
             )
         }
-    
+
         //3.Password strength: min 8 chars, at least one uppercase, one lowercase, one number
         const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/;
         if (!passwordRegex.test(password)) {
@@ -173,90 +173,91 @@ async function submitLogin(req, res) {
                 }
             )
         }
-    
-    
-        const currentUser= await signUpClass.findOne({email})
+
+
+        const currentUser = await signUpClass.findOne({ email })
         console.log(currentUser)
-    
-        if(!currentUser)
-        {
-              return res.status(404).json({success:false,message:"user does't exist with this email please Signup "})
+
+        if (!currentUser) {
+            return res.status(404).json({ success: false, message: "user does't exist with this email please Signup " })
         }
-    
+
         // password should be match
-    
-        const savePassword=currentUser.passWord
-        console.log("savedpassword:",savePassword)
-        
-        const isCorrect= await bcrypt.compare(password,savePassword)
+
+        const savePassword = currentUser.passWord
+        console.log("savedpassword:", savePassword)
+
+        const isCorrect = await bcrypt.compare(password, savePassword)
         console.log(isCorrect)
-        if(isCorrect)
-        {    
+        if (isCorrect) {
             // generate a token 
             let result = await genToken(currentUser._id)
-            console.log("result",result)
-            if(result.success){
+            console.log("result", result)
+            if (result.success) {
                 console.log("before token")
                 res.cookie("token", result.message,
                     {
                         httpOnly: true,
-                        secure: process.env.node_environment === "production",
-                        sameSite: "strict",
+                        secure: process.env.NODE_ENV === "production",
+                        sameSite: "none",
                         maxAge: 7 * 24 * 60 * 60 * 1000
                     }
                 )
                 console.log("after token")
-             res.status(200).json({success:true,message:"you have successfully login"})
+                res.status(200).json({ success: true, message: "you have successfully login" })
             }
-        }else{
-                return res.status(400).json({success:false,message:"password doesn't match"})
-            }
-    }catch (error) {
-         console.log(error)
-         return res.status(500).json({success:false,message:"internal server error"}) 
-          }    
+        } else {
+            return res.status(400).json({ success: false, message: "password doesn't match" })
+        }
+    } catch (error) {
+        console.log(error)
+        return res.status(500).json({ success: false, message: "internal server error" })
+    }
 
 }
 
 
 function logout(req, res) {
 
-  res.clearCookie("token");
-  return res.status(200).json({ success: true, message: "logout successful" });
+    res.clearCookie("token");
+    return res.status(200).json({ success: true, message: "logout successful" });
 }
 
 async function getCurrentUser(req, res) {
-  try {
-    const { token } = req.cookies;
-    if (!token) {
-      return res
-        .status(400)
-        .json({ success: false, message: "user doesn't have token" });
+    try {
+        const { token } = req.cookies;
+
+        console.log(token)
+
+        if (!token) {
+            return res
+                .status(400)
+                .json({ success: false, message: "user doesn't have token" });
+        }
+
+        let verifyToken = jwt.verify(token, process.env.JWT_SECRET); //Reads the Header,Reads the Payload.Uses the same Secret Key. Recalculates the signature using:
+
+        if (!verifyToken) {
+            return res
+                .status(400)
+                .json({ success: false, message: "user doesn't have valid token" });
+        }
+
+        const user = await signUpClass.findById(verifyToken.userId).select("-password");
+
+        if (!user) {
+            return res
+                .status(400)
+                .json({ success: false, message: "user doesn't found" });
+        }
+
+        res.status(200).json({ success: true, user: user });
+    } catch (error) {
+        console.log(error)
+        res
+            .status(500)
+            .json({ success: "false", message: "internal server error" });
     }
-
-    let verifyToken = jwt.verify(token, process.env.JWT_SECRET); //Reads the Header,Reads the Payload.Uses the same Secret Key. Recalculates the signature using:
-
-    if(!verifyToken) {
-      return res
-        .status(400)
-        .json({ success: false, message: "user doesn't have valid token" });
-    }
-
-    const user = await signUpClass.findById(verifyToken.userId).select("-password");
-
-    if(!user) {
-      return res
-        .status(400)
-        .json({ success: false, message: "user doesn't found" });
-    }
-
-    res.status(200).json({ success: true, user: user });
-  } catch (error) {
-    console.log(error)
-    res
-      .status(500)
-      .json({ success: "false", message: "internal server error" });
-  }
 }
 
 module.exports = {
