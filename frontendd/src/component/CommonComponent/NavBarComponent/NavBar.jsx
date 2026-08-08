@@ -22,7 +22,7 @@ function NavBar() {
         credentials: "include" // tells the browser to send cookies (such as a JWT stored in an HTTP-only cookie) along with the request
       });
       const actualData = await response.json();
-      console.log(actualData);
+      console.log("actualData",actualData);
       if (actualData.success) {
         updateUser(actualData);
       } else {
@@ -116,8 +116,7 @@ function NavBar() {
         <div className="profile-wrapper">
           <div className="profile-menu">
             {
-              user ?
-                <p onClick={handleDropDown}>{`Hi ${user.user.userName}`}</p>
+              user ? <p onClick={handleDropDown}>{`Hi ${user.user.userName}`}</p>
                 : <HiMenu onClick={handleDropDown} />
             }
           </div>

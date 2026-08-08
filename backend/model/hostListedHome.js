@@ -1,0 +1,88 @@
+const mongoose= require("mongoose")
+
+const hostListingHomeSchema=mongoose.Schema(
+    {
+        owner:{
+            ownerId:{
+                type:String,
+                required:true 
+            },
+            ownerEmail:{
+                type:String,
+                required:true 
+            },
+            ownername:{
+                type:String,
+                required:true
+            }
+        },
+        title:{
+            type:String,
+            required:true
+        },
+        location:{
+            type:String,
+            required:true
+        },
+        price:{
+            type:Number,
+            required:true 
+        },
+        guests:{
+            type:Number,
+            required:true
+        },
+        bedroom:{
+            type:Number 
+        },
+        beds:{
+            type:Number 
+        },
+        baths:{
+            type:Number 
+        },
+        description:{
+            type:String,
+            required:true
+        },
+        amenities:{
+            ac:{
+                type:Boolean,
+                default:false 
+            },
+            dryer:{
+                type:Boolean,
+                default:false 
+            },
+            heating:{
+                type:Boolean,
+                default:false 
+            },
+            kitchen:{
+                type:Boolean,
+                default:false 
+            },
+            tv:{
+                type:Boolean,
+                default:false 
+            },
+            washer:{
+                type:Boolean,
+                default:false 
+            },
+            wifi:{
+                type:Boolean,
+                default:false 
+            },
+            workspace:{
+                type:Boolean,
+                default:false
+            }
+        }
+    }
+)
+
+
+const ListingHomeclass=mongoose.model("ListedHomeOfHost", hostListingHomeSchema)
+
+module.exports=ListingHomeclass

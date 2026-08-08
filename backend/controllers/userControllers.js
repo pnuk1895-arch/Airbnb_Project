@@ -50,8 +50,6 @@ async function submitSignUp(req, res) {
         )
     }
 
-
-
     try {
         // step-03 if every thing is okay then check user already exist or not 
         const existUser = await signUpClass.findOne({ email })
@@ -85,13 +83,13 @@ async function submitSignUp(req, res) {
         let signUpDocument = await signUpData.save()
 
         // generate a token 
-        let result = await genToken(signUpDocument._id)
+        let result = await genToken(signUpDocument._id,signUpDocument.email)
         if (result.success === true) {
             res.cookie("token", result.message,
                 {
                     httpOnly: true,
-                    secure: process.env.node_environment === "production",
-                    sameSite: "strict",
+                    secure: process.env.NODE_ENV === "production",
+                    sameSite: "none",
                     maxAge: 7 * 24 * 60 * 60 * 1000
                 }
             )
@@ -125,7 +123,6 @@ async function submitSignUp(req, res) {
         )
     }
 }
-
 
 async function submitLogin(req, res) {
 
@@ -174,12 +171,11 @@ async function submitLogin(req, res) {
             )
         }
 
-
         const currentUser = await signUpClass.findOne({ email })
         console.log(currentUser)
 
         if (!currentUser) {
-            return res.status(404).json({ success: false, message: "user does't exist with this email please Signup " })
+            return res.status(404).json({ success: false, message: "user does't exist with this email please Signup "})
         }
 
         // password should be match
@@ -191,7 +187,7 @@ async function submitLogin(req, res) {
         console.log(isCorrect)
         if (isCorrect) {
             // generate a token 
-            let result = await genToken(currentUser._id)
+            let result = await genToken(currentUser._id, currentUser.email)
             console.log("result", result)
             if (result.success) {
                 console.log("before token")
@@ -215,7 +211,6 @@ async function submitLogin(req, res) {
     }
 
 }
-
 
 function logout(req, res) {
 

@@ -38,9 +38,13 @@ function AddHome() {
     console.log(accurateData)
 
     const res = axios.post(`${import.meta.env.VITE_BACKEND_URL}/AddHome`,
-      accurateData
+      accurateData,
+      {
+        withCredentials:true
+      }
     )
-    // const res=res.data
+    const data= res.data
+    console.log(data)
   };
 
   // amenity list for checkboxes

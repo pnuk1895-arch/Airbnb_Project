@@ -1,5 +1,9 @@
 const express=require("express")
-const { submitSignUp ,submitLogin, logout, getCurrentUser}=require("../controllers/userControllers")
+const { submitSignUp, 
+        submitLogin,
+        logout,
+        getCurrentUser }=require("../controllers/userControllers")
+
 
 const userRoute=express.Router()
 
